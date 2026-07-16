@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordFlow AI - Advanced NLP Platform</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="navbar-brand">
+                <i class="fas fa-brain"></i> WordFlow AI
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#tools" class="nav-link">AI Tools</a>
+                <div class="nav-auth">
+                    <button class="btn-login" onclick="window.location.href='/login'" id="loginBtn">Login</button>
+                    <button class="btn-signup" onclick="window.location.href='/signup'" id="signupBtn">Sign Up</button>
+                    <button class="btn-logout" onclick="logout()" id="logoutBtn" style="display: none;">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>WordFlow AI</h1>
+            <p class="hero-subtitle">Advanced Intelligent Text Generation and NLP Analysis Platform</p>
+            <p class="hero-description">Generate text, analyze sentiment, check grammar, extract keywords, and more with AI-powered NLP.</p>
+            <button class="btn-start" onclick="scrollToTools()">Get Started</button>
+        </div>
+        <div class="hero-background"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2>Powerful Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-pen-fancy"></i>
+                <h3>Text Generation</h3>
+                <p>Generate intelligent text using Markov chains and AI models</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-smile"></i>
+                <h3>Sentiment Analysis</h3>
+                <p>Detect emotions and sentiment in text accurately</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-check-double"></i>
+                <h3>Grammar Check</h3>
+                <p>Identify and correct grammar mistakes automatically</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-key"></i>
+                <h3>Keyword Extraction</h3>
+                <p>Extract important keywords and phrases from text</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-compress"></i>
+                <h3>Text Summarization</h3>
+                <p>Generate concise summaries of long texts</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-globe"></i>
+                <h3>Language Translation</h3>
+                <p>Translate text to multiple languages instantly</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-file-export"></i>
+                <h3>Export Options</h3>
+                <p>Download results as PDF, DOCX, or plain text</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Analytics Dashboard</h3>
+                <p>Track usage and analyze your AI interactions</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools" class="tools">
+        <h2>AI Tools</h2>
+        
+        <!-- Tab Navigation -->
+        <div class="tool-tabs">
+            <button class="tab-button active" onclick="switchTab('text-gen', this)">Text Generation</button>
+            <button class="tab-button" onclick="switchTab('sentiment', this)">Sentiment</button>
+            <button class="tab-button" onclick="switchTab('grammar', this)">Grammar</button>
+            <button class="tab-button" onclick="switchTab('keywords', this)">Keywords</button>
+            <button class="tab-button" onclick="switchTab('summarize', this)">Summarize</button>
+            <button class="tab-button" onclick="switchTab('translate', this)">Translate</button>
+            <button class="tab-button" onclick="switchTab('writing', this)">Writing Assistant</button>
+            <button class="tab-button" onclick="switchTab('document', this)">Doc Analyzer</button>
+            <button class="tab-button" onclick="switchTab('resume', this)">Resume</button>
+            <button class="tab-button" onclick="switchTab('email', this)">Email Generator</button>
+            <button class="tab-button" onclick="switchTab('speech', this)">Speech</button>
+            <button class="tab-button" onclick="switchTab('questions', this)">Questions</button>
+            <button class="tab-button" onclick="switchTab('tone', this)">Tone</button>
+            <button class="tab-button" onclick="switchTab('contradiction', this)">Contradiction</button>
+            <button class="tab-button" onclick="switchTab('history', this)">History</button>
+        </div>
+
+        <!-- Tab Content -->
+        
+        <!-- Text Generation Tab -->
+        <div id="text-gen" class="tab-content active">
+            <div class="tool-card">
+                <h3><i class="fas fa-pen-fancy"></i> Text Generation</h3>
+                <div class="form-group">
+                    <label>Training Text</label>
+                    <textarea id="trainingText" placeholder="Paste training text here..." rows="5"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Word</label>
+                        <input type="text" id="startWord" placeholder="e.g., machine" />
+                    </div>
+                    <div class="form-group">
+                        <label>Text Length</label>
+                        <input type="number" id="textLength" value="20" min="5" max="100" />
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="generateText()">
+                    <i class="fas fa-magic"></i> Generate Text
+                </button>
+                <div class="result-box" id="genResult"></div>
+            </div>
+        </div>
+
+        <!-- Sentiment Analysis Tab -->
+        <div id="sentiment" class="tab-content">
+            <div class="tool-card">
+                <h3><i class="fas fa-smile"></i> Sentiment Analysis</h3>
+                <div class="form-group">
+                    <label>Enter Text to Analyze</label>
+                    <textarea id="sentimentText" placeholder="Type or paste text..." rows="5"></textarea>
+                </div>
+                <button class="btn-primary" onclick="analyzeSentiment()">
+                    <i class="fas fa-heart"></i> Analyze Sentiment
+                </button>
+                <div class="result-box" id="sentimentResult"></div>
+            </div>
+        </div>
+
+        <!-- Grammar Check Tab -->
+        <div id="grammar" class="tab-content">
+            <div class="tool-card">
+                <h3><i class="fas fa-check-double"></i> Grammar Checker</h3>
+                <div class="form-group">
+                    <label>Enter Text for Grammar Check</label>
+                    <textarea id="grammarText" placeholder="Type or paste text..." rows="5"></textarea>
+                </div>
+                <button class="btn-primary" onclick="checkGrammar()">
+                    <i class="fas fa-spell-check"></i> Check Grammar
+                </button>
+                <div class="result-box" id="grammarResult"></div>
+            </div>
+        </div>
+
+        <!-- Keywords Tab -->
+        <div id="keywords" class="tab-content">
+            <div class="tool-card">
+                <h3><i class="fas fa-key"></i> Keyword Extraction</h3>
+                <div class="form-group">
+                    <label>Enter Text</label>
+                    <textarea id="keywordText" placeholder="Type or paste text..." rows="5"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Number of Keywords</label>
+                    <input type="number" id="keywordCount" value="10" min="5" max="20" />
+                </div>
+                <button class="btn-primary" onclick="extractKeywords()">
+                    <i class="fas fa-wand-magic-sparkles"></i> Extract Keywords
+                </button>
+                <div class="result-box" id="keywordResult"></div>
+            </div>
+        </div>
+
+        <!-- Summarize Tab -->
+        <div id="summarize" class="tab-content">
+            <div class="tool-card">
+                <h3><i class="fas fa-compress"></i> Text Summarization</h3>
+                <div class="form-group">
+                    <label>Enter Text to Summarize</label>
+                    <textarea id="summarizeText" placeholder="Paste long text here..." rows="6"></textarea>
+                </div>
+                <button class="btn-primary" onclick="summarizeText()">
+                    <i class="fas fa-file-contract"></i> Summarize
+                </button>
+                <div class="result-box" id="summarizeResult"></div>
+            </div>
+        </div>
+
+        <!-- Translate Tab -->
+        <div id="translate" class="tab-content">
+            <div class="translator-box">
+
+                <h2>AI Language Translator</h2>
+
+                <textarea
+                    id="translateText"
+                    placeholder="Enter text"
+                ></textarea>
+
+                <select id="language">
+                    <option value="ta">Tamil</option>
+                    <option value="te">Telugu</option>
+                    <option value="ml">Malayalam</option>
+                    <option value="hi">Hindi</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="es">Spanish</option>
+                </select>
+
+                <button onclick="translateText()">
+                    Translate
+                </button>
+
+                <div id="translatedOutput"></div>
+
+            </div>
+        </div>
+
+        <!-- Writing Assistant Tab -->
+        <div id="writing" class="tab-content">
+            <div class="tool-card">
+                <h3><i class="fas fa-pen"></i> AI Writing Assistant</h3>
+                <div class="form-group">
+                    <label>Enter Text</label>
+                    <textarea id="writingText" placeholder="Type or paste text..." rows="5"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Select Option</label>
+                    <select id="writingOption">
+                        <option value="improve">Improve Quality</option>
+                        <option value="professional">Rewrite Professionally</option>
+                        <option value="casual">Rewrite Casually</option>
+                        <option value="simplify">Simplify Text</option>
+                        <option value="expand">Expand Content</option>
+                        <option value="vocabulary">Vocabulary Improvement</option>
+                        <option value="grammar">Fix Grammar</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="processWriting()">
+                    <i class="fas fa-wand-magic-sparkles"></i> Process
+                </button>
+                <div class="result-box" id="writingResult"></div>
+            </div>
+        </div>
+
+        <!-- Document Analyzer Tab -->
+        <div id="document" class="tab-content">
+            <div class="tool-card">
+                <h3><i class="fas fa-file-alt"></i> Smart Document Analyzer</h3>
+                <div class="form-group">
+                    <label>Upload Document (PDF/DOCX/TXT)</label>
+                    <input type="file" id="docFile" accept=".pdf,.docx,.txt" />
+                </div>
+                <p style="font-size: 0.9rem; color: #666;">Or paste text below:</p>
+                <div class="form-group">
+                    <textarea id="docText" placeholder="Paste document text..." rows="5"></textarea>
+                </div>
+                <button class="btn-primary" onclick="analyzeDocument()">
+                    <i class="fas fa-search"></i> Analyze
+                </button>
+                <div class="result-box" id="docResult"></div>
+            </div>
+        </div>
+
+        <!-- Resume Analyzer Tab -->
+        <div id="resume" class="tab-content">
+            <div class="tool-card">
+                <h3><i class="fas fa-file-pdf"></i> Resume Analyzer</h3>
+                <div class="form-group">
+                    <label>Upload Resume (PDF/DOCX/TXT)</label>
+                    <input type="file" id="resumeFile" accept=".pdf,.docx,.txt" />
+                </div>
+                <p style="font-size: 0.9rem; color: #666;">Or paste resume text:</p>
+                <div class="form-group">
+                    <textarea id="resumeText" placeholder="Paste your resume..." rows="6"></textarea>
+                </div>
+                <button class="btn-primary" onclick="analyzeResume()">
+                    <i class="fas fa-check-circle"></i> Analyze Resume
+                </button>
+                <div class="result-box" id="resumeResult"></div>
+            </div>
+        </div>
+
+        <!-- Email Generator Tab -->
+        <div id="email" class="tab-content">
+            <div class="tool-card">
+                <h3><i class="fas fa-envelope"></i> AI Email Generator</h3>
+                <div class="form-group">
+                    <label>Email Type</label>
+                    <select id="emailType">
+                        <option value="leave_letter">Leave Letter</option>
+                        <option value="complaint_letter">Complaint Letter</option>
+                        <option value="business_email">Business Email</option>
+                        <option value="thank_you_email">Thank You Email</option>
+                        <option value="job_application_email">Job Application Email</option>
+                    </select>
+                </div>
+                <div id="emailParams" class="form-group">
+                    <label>Recipient</label>
+                    <input type="text" id="emailRecipient" placeholder="Enter recipient name" />
+                </div>
+                <button class="btn-primary" onclick="generateEmail()">
+                    <i class="fas fa-feather"></i> Generate Email
+                </button>
+                <div class="result-box" id="emailResult"></div>
+            </div>
+        </div>
+
+        <!-- Speech Generator Tab -->
+        <div id="speech" class="tab-content">
+            <div class="tool-card">
+                <h3><i class="fas fa-microphone"></i> Speech & Presentation Generator</h3>
+                <div class="form-group">
+                    <label>Speech Type</label>
+                    <select id="speechType">
+                        <option value="1_minute">1 Minute Speech</option>
+                        <option value="3_minute">3 Minute Speech</option>
+                        <option value="seminar">Seminar Content</option>
+                        <option value="presentation">Presentation Script</option>
+                        <option value="college">College Presentation</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Topic/Subject</label>
+                    <input type="text" id="speechTopic" placeholder="Enter topic..." />
+                </div>
+                <button class="btn-primary" onclick="generateSpeech()">
+                    <i class="fas fa-pen-fancy"></i> Generate Speech
+                </button>
+                <div class="result-box" id="speechResult"></div>
+            </div>
+        </div>
+
+        <!-- Questions Tab -->
+        <div id="questions" class="tab-content">
+            <div class="tool-card">
+                <h3><i class="fas fa-question-circle"></i> AI Question Generator</h3>
+                <div class="form-group">
+                    <label>Question Type</label>
+                    <select id="questionType">
+                        <option value="mcqs">Multiple Choice Questions (MCQs)</option>
+                        <option value="viva">Viva Questions</option>
+                        <option value="interview">Interview Questions</option>
+                        <option value="short_answer">Short Answer Questions</option>
+                        <option value="long_answer">Long Answer Questions</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Topic</label>
+                    <input type="text" id="questionTopic" placeholder="Enter topic..." />
+                </div>
+                <div class="form-group">
+                    <label>Number of Questions</label>
+                    <input type="number" id="questionCount" value="5" min="1" max="20" />
+                </div>
+                <button class="btn-primary" onclick="generateQuestions()">
+                    <i class="fas fa-lightbulb"></i> Generate Questions
+                </button>
+                <div class="result-box" id="questionResult"></div>
+            </div>
+        </div>
+
+        <!-- Tone Detector Tab -->
+        <div id="tone" class="tab-content">
+            <div class="tool-card">
+                <h3><i class="fas fa-comments"></i> Tone Detection & Conversion</h3>
+                <div class="form-group">
+                    <label>Enter Text</label>
+                    <textarea id="toneText" placeholder="Type or paste text..." rows="5"></textarea>
+                </div>
+                <button class="btn-primary" onclick="detectTone()" style="margin-right: 10px;">
+                    <i class="fas fa-search"></i> Detect Tone
+                </button>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Convert To Tone</label>
+                    <select id="convertTone">
+                        <option value="">Select tone...</option>
+                        <option value="formal">Formal</option>
+                        <option value="informal">Informal</option>
+                        <option value="friendly">Friendly</option>
+                        <option value="professional">Professional</option>
+                        <option value="academic">Academic</option>
+                        <option value="polite">Polite</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="convertTone()">
+                    <i class="fas fa-exchange-alt"></i> Convert Tone
+                </button>
+                <div class="result-box" id="toneResult"></div>
+            </div>
+        </div>
+
+        <!-- Contradiction Detector Tab -->
+        <div id="contradiction" class="tab-content">
+            <div class="tool-card">
+                <h3><i class="fas fa-code-branch"></i> AI Contradiction Detector</h3>
+                <div class="form-group">
+                    <label>Paragraph 1</label>
+                    <textarea id="para1" placeholder="Enter first paragraph..." rows="5"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Paragraph 2</label>
+                    <textarea id="para2" placeholder="Enter second paragraph..." rows="5"></textarea>
+                </div>
+                <button class="btn-primary" onclick="detectContradiction()">
+                    <i class="fas fa-search"></i> Detect Contradictions
+                </button>
+                <div class="result-box" id="contradictionResult"></div>
+            </div>
+        </div>
+
+        <!-- History Tab -->
+        <div id="history" class="tab-content">
+            <div class="tool-card">
+                <h3><i class="fas fa-history"></i> User History</h3>
+                <div class="form-group">
+                    <label>Filter by Feature Type</label>
+                    <select id="historyFilter">
+                        <option value="">All Features</option>
+                        <option value="text_generation">Text Generation</option>
+                        <option value="sentiment">Sentiment Analysis</option>
+                        <option value="grammar">Grammar Check</option>
+                        <option value="writing">Writing Assistant</option>
+                        <option value="email">Email Generator</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="loadHistory()">
+                    <i class="fas fa-sync"></i> Load History
+                </button>
+                <div id="historyContainer" style="max-height: 500px; overflow-y: auto;">
+                    <div class="result-box" id="historyResult"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="loading-indicator">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 WordFlow AI. Advanced NLP Platform for Intelligent Text Analysis.</p>
+        <p>Built with <i class="fas fa-heart"></i> for learning and innovation</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>run it
